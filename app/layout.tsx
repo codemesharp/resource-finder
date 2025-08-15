@@ -1,6 +1,6 @@
 import './globals.css';
 import { Inter } from 'next/font/google';
-import { AuthProvider } from '@/components/AuthProvider';
+import ReactQueryProvider from './providers/ReactQueryProvider';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -19,7 +19,7 @@ export default function RootLayout({
       <body
         className={`${inter.variable} font-sans bg-white min-h-screen antialiased`}
       >
-        <AuthProvider>{children}</AuthProvider>
+        <ReactQueryProvider>{children}</ReactQueryProvider>
       </body>
     </html>
   );

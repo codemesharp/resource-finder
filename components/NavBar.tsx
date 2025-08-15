@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { navLinks } from '@/lib/gymEssentials';
+import { navLinks } from '@/lib/navEssentials';
+import ThemeToggle from './ThemeToggle';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,7 +13,9 @@ export default function Navbar() {
     <header className="w-full bg-white shadow-md fixed top-0 left-0 z-50">
       <div className="max-w-6xl mx-auto flex items-center justify-between px-4 py-3 md:py-4">
         <Link href="/" className="text-xl font-bold text-indigo-600">
-          <h1 className="text-xl font-bold text-indigo-600">🏋️ FitZone</h1>
+          <h1 className="text-xl font-bold text-indigo-600">
+            🏋️ Resource Explorer
+          </h1>
         </Link>
 
         <nav className="hidden md:flex space-x-6">
@@ -25,6 +28,9 @@ export default function Navbar() {
               {label}
             </Link>
           ))}
+          <div className="absolute right-60 top-3 hover:text-indigo-600">
+            <ThemeToggle />
+          </div>
         </nav>
 
         <button
